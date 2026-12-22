@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egolocke 5 – Ruletas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="StyleRe5.css">
+  <link rel="stylesheet" href="StyleRuletasRe5.css">
+</head>
+<body>
+
+  <!-- ══ FONDO (glitch / HUD) ══ -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-glitch" id="glitch"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-scan"></div>
+    <span class="hud-mark" style="--x:6%;--y:24%"></span>
+    <span class="hud-mark" style="--x:31%;--y:61%"></span>
+    <span class="hud-mark x" style="--x:93%;--y:82%"></span>
+    <div class="bg-serial">EGOLOCKE-05 // ROCKET LINE<br>SERIAL&gt;05</div>
+  </div>
+
+  <!-- ══ HEADER ══ -->
+  <header class="top">
+    <div class="brand">
+      <h1 class="title">Ruletas</h1>
+      <p class="sub">Egolocke 5 // Tareas</p>
+    </div>
+    <a class="back" href="IndexRe5.html">← Inicio</a>
+  </header>
+
+  <!-- el contenido queda bloqueado (inert) hasta que se elige personaje y gimnasio -->
+  <main id="main" inert>
+
+    <!-- ══ PROGRESO ══ -->
+    <section class="prog" aria-label="Progreso y ruletas">
+      <div class="section-head"><span>// Progreso</span></div>
+
+      <div class="prog-panel panel">
+        <div class="prog-top">
+          <div class="who">
+            <span class="who-label">Jugando como</span>
+            <span class="who-chip" id="who">—</span>
+          </div>
+          <div class="who">
+            <span class="who-label">Gimnasio</span>
+            <span class="who-chip" id="whoGym">—</span>
+          </div>
+          <div class="count" aria-live="polite"><b id="countDone">0</b> / <span id="countTotal">0</span> tareas</div>
+          <div class="prog-btns">
+            <button class="btn-ghost" id="changeChar" type="button">Cambiar personaje</button>
+            <button class="btn-ghost" id="changeGym" type="button">Cambiar gimnasio</button>
+          </div>
+        </div>
+
+        <div class="bar" id="bar" role="img" aria-label="Progreso de tareas">
+          <div class="seg"><i class="fill"></i></div><div class="seg"><i class="fill"></i></div><div class="seg"><i class="fill"></i></div>
+        </div>
+
+        <div class="tiers" id="tiers">
+          <a class="tier is-locked" data-tier="1" data-href="Rulelock5MB.html" aria-disabled="true">
+            <span class="tier-top"><span class="tier-num">Parte 1</span><svg class="icon-lock" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z" fill="currentColor"/></svg></span>
+            <span class="tier-name">Menos beneficios</span>
+            <span class="tier-desc">Pocos beneficios</span>
+            <span class="tier-state"></span>
+          </a>
+          <a class="tier is-locked" data-tier="2" data-href="Rulelock5E.html" aria-disabled="true">
+            <span class="tier-top"><span class="tier-num">Parte 2</span><svg class="icon-lock" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z" fill="currentColor"/></svg></span>
+            <span class="tier-name">Equilibrada</span>
+            <span class="tier-desc">Cosas buenas y malas</span>
+            <span class="tier-state"></span>
+          </a>
+          <a class="tier is-locked" data-tier="3" data-href="Rulelock5BM.html" aria-disabled="true">
+            <span class="tier-top"><span class="tier-num">Parte 3</span><svg class="icon-lock" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z" fill="currentColor"/></svg></span>
+            <span class="tier-name">Más beneficios</span>
+            <span class="tier-desc">Más cosas buenas que malas</span>
+            <span class="tier-state"></span>
+          </a>
+        </div>
+
+        <a class="wipe-link" href="Rulelock5Wipe.html">
+          <span class="w-tag">Wipe</span>
+          <span class="w-name">Ruleta Wipe</span>
+          <span class="w-desc">Siempre disponible · sin tareas</span>
+          <span class="w-go">✕ Girar ruleta</span>
+        </a>
+
+        <p class="hint" id="hint"></p>
+        <p class="sr-only" id="announce" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ══ TAREAS (cambian según el gimnasio) ══ -->
+    <section class="tasks" aria-label="Lista de tareas">
+      <div class="section-head"><span id="tasksTitle">// Tareas</span></div>
+
+      <div class="tasks-panel panel">
+        <ul class="task-list" id="taskList"></ul>
+        <div class="tasks-foot">
+          <button class="link-btn" id="resetTasks" type="button">Reiniciar tareas</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>Kiztsiot_inc &copy; 2025-2027</footer>
+
+  <!-- ══ EVENTO: personaje → gimnasio (obligatorio al entrar) ══ -->
+  <div class="event" id="event">
+    <div class="event-box" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+      <button class="event-close" id="eventClose" type="button" aria-label="Cerrar" hidden>✕</button>
+      <p class="event-step" id="eventStep">// Evento</p>
+      <h2 id="eventTitle"></h2>
+      <p class="event-text" id="eventText"></p>
+      <div class="event-opts" id="eventOpts"></div>
+      <div class="event-back" id="eventBack" hidden><button class="btn-ghost" id="eventBackBtn" type="button">← Cambiar personaje</button></div>
+    </div>
+  </div>
+
+  <script src="DataRulelock5.js"></script>
+  <script src="DataTareasRe5.js"></script>
+  <script src="ScriptRuletasRe5.js"></script>
+</body>
+</html>

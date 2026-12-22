@@ -1,0 +1,64 @@
+SORTEO EN TIEMPO REAL (Combates) — cómo ponerlo en línea
+=========================================================
+
+Para que dos personas en dispositivos distintos jueguen piedra, papel o tijera
+y todos vean los combates actualizarse en vivo, hace falta un lugar donde se
+guarde el estado compartido. Se usa Firebase Realtime Database (gratis).
+
+Mientras no lo configures, la página funciona en MODO LOCAL: solo se sincroniza
+entre pestañas del mismo navegador (sirve para probar con dos pestañas).
+
+
+PASOS
+-----
+1. Entra a https://console.firebase.google.com y crea un proyecto
+   (puedes desactivar Google Analytics).
+
+2. Menú "Build" → "Realtime Database" → "Create database".
+   Elige la ubicación y empieza en modo bloqueado.
+
+3. Pestaña "Rules" → pega esto → "Publish":
+
+   {
+     "rules": {
+       "ego5": {
+         "combates": {
+           ".read": true,
+           ".write": true
+         }
+       }
+     }
+   }
+
+4. En la pestaña "Data" copia la URL de la base de datos, algo como:
+   https://mi-proyecto-default-rtdb.firebaseio.com
+   (o con región: https://mi-proyecto-default-rtdb.europe-west1.firebasedatabase.app)
+
+5. Abre SyncRe5.js y pega la URL aquí:
+
+   const FIREBASE_DATABASE_URL = 'https://mi-proyecto-default-rtdb.firebaseio.com';
+
+6. Sube los archivos a tu sitio. En la página de Combates, el letrero verde
+   "● En línea" confirma que está conectado.
+
+
+CÓMO SE JUEGA
+-------------
+- Persona 1: "Iniciar evento" → elige torneo y personaje → espera al rival.
+- Persona 2: "Iniciar evento" → mismo torneo → otro personaje. La partida empieza sola.
+- Mejor de 3. El ganador abre el Combate 1, el perdedor juega el Combate 2 y los
+  otros 2 personajes se reparten al azar.
+- Quien tenga la página abierta ve el estado de cada torneo ("En vivo") y los
+  combates se actualizan solos cuando termina el sorteo.
+
+
+NOTAS
+-----
+- Las jugadas se publican "selladas" (hash) hasta que los dos eligen; así nadie
+  puede ver la del rival antes de tiempo ni cambiar la suya.
+- Una partida sin actividad durante 10 minutos se considera abandonada y se puede
+  reemplazar. También hay botones de cancelar / abandonar.
+- Con estas reglas cualquiera que tenga el enlace puede escribir en la base de
+  datos. Para un grupo de amigos va bien; si quieres más control, dímelo.
+- Para borrar un sorteo: en Firebase → Data → borra el nodo ego5/combates/draws/N
+  (N = número de torneo). Para borrar todo: ego5/combates.

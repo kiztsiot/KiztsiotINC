@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egolocke 5 – Combates</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="StyleCombatesRe5.css">
+</head>
+<body>
+
+  <!-- ══ FONDO ══ -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-rays"></div>
+    <div class="bg-shards" id="shards"></div>
+    <div class="bg-flare"></div>
+    <div class="bg-serial">EGOLOCKE-05 // ROCKET LINE<br>SERIAL&gt;05</div>
+  </div>
+
+  <!-- ══ HEADER ══ -->
+  <header class="top">
+    <div class="brand">
+      <h1 class="title">Combates</h1>
+      <p class="sub">Egolocke 5 // Torneos</p>
+    </div>
+    <a class="back" href="IndexRe5.html">← Inicio</a>
+  </header>
+
+  <main>
+
+    <!-- ══ SORTEO: PIEDRA, PAPEL O TIJERA (2 personas, en tiempo real) ══ -->
+    <section class="draw" id="sorteo" aria-label="Sorteo de combates">
+      <div class="section-head"><span>// Sorteo en vivo</span></div>
+
+      <div class="draw-panel panel" id="drawPanel" data-state="idle">
+
+        <div class="draw-bar">
+          <span class="conn" id="conn">● Conectando…</span>
+          <span class="conn-note" id="connNote"></span>
+        </div>
+
+        <!-- estado 1: inicio -->
+        <div class="draw-idle">
+          <h2>Piedra, papel o tijera</h2>
+          <p>Dos personas juegan en tiempo real, al mejor de 3. El resultado aparece en los combates para todos, en vivo.</p>
+          <ul class="draw-rules">
+            <li>Una persona inicia el evento: elige el torneo y su personaje, y espera al rival.</li>
+            <li>La otra entra, elige el mismo torneo y otro personaje.</li>
+            <li>El ganador abre el Combate 1 y el perdedor juega el Combate 2.</li>
+            <li>Los otros 2 personajes se reparten al azar.</li>
+          </ul>
+          <div class="draw-actions">
+            <button class="btn-main" id="startEvent" type="button">Iniciar evento</button>
+          </div>
+          <p class="draw-notice" id="notice" role="status"></p>
+        </div>
+
+        <!-- estado 2: esperando rival -->
+        <div class="draw-wait">
+          <div class="play-top">
+            <div class="chips">
+              <span class="chip"><b>Torneo</b> <span id="waitTournament">—</span></span>
+              <span class="chip" id="waitChar">—</span>
+            </div>
+          </div>
+          <h2>Esperando a tu rival…</h2>
+          <p>Pídele a otra persona que abra esta página, pulse «Iniciar evento», elija el mismo torneo y otro personaje. La partida empieza sola cuando entre.</p>
+          <div class="draw-actions"><button class="btn-ghost" id="cancelWait" type="button">Cancelar</button></div>
+        </div>
+
+        <!-- estado 3: jugando -->
+        <div class="draw-play">
+          <div class="play-top">
+            <div class="chips">
+              <span class="chip"><b>Torneo</b> <span id="playTournament">—</span></span>
+              <span class="chip" id="playChar">—</span>
+              <span class="chip" id="playRival">—</span>
+            </div>
+            <span class="chip"><b>Mejor de 3</b></span>
+          </div>
+
+          <div class="scoreboard" aria-live="polite">
+            <div><small>TÚ</small><span id="scoreYou">0</span></div>
+            <span class="sep">—</span>
+            <div><small id="rivalLabel">RIVAL</small><span id="scoreRival">0</span></div>
+          </div>
+
+          <div class="arena">
+            <div class="hand"><div class="hand-box" id="handYou" aria-hidden="true">❔</div><div class="hand-label">Tú</div></div>
+            <div class="vs">VS</div>
+            <div class="hand"><div class="hand-box" id="handRival" aria-hidden="true">❔</div><div class="hand-label" id="handRivalLabel">Rival</div></div>
+          </div>
+
+          <p class="round-msg" id="roundMsg" aria-live="polite">Elige: piedra, papel o tijera.</p>
+
+          <div class="hand-btns">
+            <button class="hand-btn" type="button" data-move="rock"     aria-label="Piedra"><span>✊</span>Piedra</button>
+            <button class="hand-btn" type="button" data-move="paper"    aria-label="Papel"><span>✋</span>Papel</button>
+            <button class="hand-btn" type="button" data-move="scissors" aria-label="Tijera"><span>✌️</span>Tijera</button>
+          </div>
+
+          <ol class="round-log" id="roundLog"></ol>
+          <div class="play-cancel"><button class="link-btn" id="cancelPlay" type="button">Abandonar partida</button></div>
+        </div>
+
+        <!-- estado 4: resultado -->
+        <div class="draw-result">
+          <div class="result-banner" id="resultBanner"></div>
+          <ul class="result-list" id="resultList"></ul>
+          <div class="draw-actions">
+            <a class="btn-main" id="seeTournament" href="#torneo-1">Ver el torneo</a>
+            <button class="btn-ghost" id="redo" type="button">Hacer otro sorteo</button>
+          </div>
+        </div>
+
+        <!-- en vivo: estado de cada torneo (lo ve todo el mundo) -->
+        <div class="live">
+          <div class="live-title">En vivo</div>
+          <ul class="live-list" id="liveList"></ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ══ TORNEOS ══ -->
+    <section class="tournaments" id="torneos" aria-label="Torneos y combates">
+      <div class="section-head"><span>// Torneos</span></div>
+
+      <div class="legend">
+        <span class="fmt ind">Individual</span><span>1 vs 1</span>
+        <span class="fmt dbl">Dobles</span><span>2 vs 2</span>
+        <span>9 combates · 3 torneos · 3 combates por torneo</span>
+      </div>
+
+      <article class="tournament" id="torneo-1" data-t="1" data-date="2026-12-24">
+        <header class="t-head">
+          <div class="t-title"><span class="t-num">T1</span><h3>Torneo 1</h3><span class="t-flag">Sorteado</span></div>
+          <div class="t-meta"><span class="t-date"><b>Fecha</b>24/12/2026</span><span class="t-count"></span></div>
+        </header>
+        <div class="t-list">
+        <article class="combat">
+          <div class="c-num">C1</div>
+          <div class="c-side c-left"><span class="c-label">Jugador 1</span><div class="c-player" data-slot="c1a">—</div></div>
+          <div class="c-mid"><span class="fmt ind">Individual</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Jugador 2</span><div class="c-player" data-slot="c1b">—</div></div>
+          <div class="c-foot"><span>Combate 1 · Torneo 1</span><span>Ganador: <b>—</b></span></div>
+        </article>
+        <article class="combat">
+          <div class="c-num">C2</div>
+          <div class="c-side c-left"><span class="c-label">Jugador 1</span><div class="c-player" data-slot="c2a">—</div></div>
+          <div class="c-mid"><span class="fmt ind">Individual</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Jugador 2</span><div class="c-player" data-slot="c2b">—</div></div>
+          <div class="c-foot"><span>Combate 2 · Torneo 1</span><span>Ganador: <b>—</b></span></div>
+        </article>
+        <article class="combat">
+          <div class="c-num">C3</div>
+          <div class="c-side c-left"><span class="c-label">Pareja A</span><div class="c-player">—</div></div>
+          <div class="c-mid"><span class="fmt dbl">Dobles</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Pareja B</span><div class="c-player">—</div></div>
+          <div class="c-foot"><span>Combate 3 · Torneo 1</span><span>Ganador: <b>—</b></span></div>
+        </article>
+          <div class="t-winner"><span class="lbl">Ganador del torneo</span><span class="val">---</span></div>
+        </div>
+      </article>
+
+      <article class="tournament" id="torneo-2" data-t="2" data-date="2027-01-15">
+        <header class="t-head">
+          <div class="t-title"><span class="t-num">T2</span><h3>Torneo 2</h3><span class="t-flag">Sorteado</span></div>
+          <div class="t-meta"><span class="t-date"><b>Fecha</b>15/01/2027</span><span class="t-count"></span></div>
+        </header>
+        <div class="t-list">
+        <article class="combat">
+          <div class="c-num">C1</div>
+          <div class="c-side c-left"><span class="c-label">Jugador 1</span><div class="c-player" data-slot="c1a">—</div></div>
+          <div class="c-mid"><span class="fmt ind">Individual</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Jugador 2</span><div class="c-player" data-slot="c1b">—</div></div>
+          <div class="c-foot"><span>Combate 1 · Torneo 2</span><span>Ganador: <b>—</b></span></div>
+        </article>
+        <article class="combat">
+          <div class="c-num">C2</div>
+          <div class="c-side c-left"><span class="c-label">Jugador 1</span><div class="c-player" data-slot="c2a">—</div></div>
+          <div class="c-mid"><span class="fmt ind">Individual</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Jugador 2</span><div class="c-player" data-slot="c2b">—</div></div>
+          <div class="c-foot"><span>Combate 2 · Torneo 2</span><span>Ganador: <b>—</b></span></div>
+        </article>
+        <article class="combat">
+          <div class="c-num">C3</div>
+          <div class="c-side c-left"><span class="c-label">Pareja A</span><div class="c-player">—</div></div>
+          <div class="c-mid"><span class="fmt dbl">Dobles</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Pareja B</span><div class="c-player">—</div></div>
+          <div class="c-foot"><span>Combate 3 · Torneo 2</span><span>Ganador: <b>—</b></span></div>
+        </article>
+          <div class="t-winner"><span class="lbl">Ganador del torneo</span><span class="val">---</span></div>
+        </div>
+      </article>
+
+      <article class="tournament" id="torneo-3" data-t="3" data-date="2027-01-31">
+        <header class="t-head">
+          <div class="t-title"><span class="t-num">T3</span><h3>Torneo 3</h3><span class="t-flag">Sorteado</span></div>
+          <div class="t-meta"><span class="t-date"><b>Fecha</b>31/01/2027</span><span class="t-count"></span></div>
+        </header>
+        <div class="t-list">
+        <article class="combat">
+          <div class="c-num">C1</div>
+          <div class="c-side c-left"><span class="c-label">Jugador 1</span><div class="c-player" data-slot="c1a">—</div></div>
+          <div class="c-mid"><span class="fmt ind">Individual</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Jugador 2</span><div class="c-player" data-slot="c1b">—</div></div>
+          <div class="c-foot"><span>Combate 1 · Torneo 3</span><span>Ganador: <b>—</b></span></div>
+        </article>
+        <article class="combat">
+          <div class="c-num">C2</div>
+          <div class="c-side c-left"><span class="c-label">Jugador 1</span><div class="c-player" data-slot="c2a">—</div></div>
+          <div class="c-mid"><span class="fmt ind">Individual</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Jugador 2</span><div class="c-player" data-slot="c2b">—</div></div>
+          <div class="c-foot"><span>Combate 2 · Torneo 3</span><span>Ganador: <b>—</b></span></div>
+        </article>
+        <article class="combat">
+          <div class="c-num">C3</div>
+          <div class="c-side c-left"><span class="c-label">Pareja A</span><div class="c-player">—</div></div>
+          <div class="c-mid"><span class="fmt dbl">Dobles</span><span class="c-score">0<i>VS</i>0</span></div>
+          <div class="c-side c-right"><span class="c-label">Pareja B</span><div class="c-player">—</div></div>
+          <div class="c-foot"><span>Combate 3 · Torneo 3</span><span>Ganador: <b>—</b></span></div>
+        </article>
+          <div class="t-winner"><span class="lbl">Ganador del torneo</span><span class="val">---</span></div>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+  <!-- ══ EVENTO (ventana emergente) ══ -->
+  <div class="event" id="event" hidden>
+    <div class="event-box" role="dialog" aria-modal="true" aria-labelledby="eventTitle">
+      <button class="event-close" id="eventClose" type="button" aria-label="Cerrar">✕</button>
+      <p class="event-step" id="eventStep"></p>
+      <h2 id="eventTitle"></h2>
+      <p class="event-text" id="eventText"></p>
+      <div class="event-opts" id="eventOpts"></div>
+      <div class="event-back" id="eventBack" hidden><button class="btn-ghost" id="eventBackBtn" type="button">← Cambiar torneo</button></div>
+    </div>
+  </div>
+
+  <footer>Kiztsiot_inc &copy; 2025-2027</footer>
+
+  <script src="SyncRe5.js"></script>
+  <script src="ScriptCombatesRe5.js"></script>
+</body>
+</html>
